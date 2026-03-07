@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>8/3 cho nàng</title>
+
+<style>
+
+body{
+background:#ff7aa8;
+overflow:hidden;
+font-family:Arial, Helvetica, sans-serif;
+color:white;
+text-align:center;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+flex-direction:column;
+margin:0;
+}
+
+/* chữ chính */
+
+#text{
+font-size:50px;
+font-weight:bold;
+text-shadow:2px 2px 8px #ff0066;
+}
+
+/* trái tim pixel */
+
+.pixel-heart{
+position:fixed;
+left:-120px;
+font-size:18px;
+font-family:monospace;
+color:#ff004f;
+animation:moveHeart linear forwards;
+}
+
+@keyframes moveHeart{
+from{transform:translateX(0);}
+to{transform:translateX(120vw);}
+}
+
+/* phần câu hỏi */
+
+#question{
+display:none;
+margin-top:40px;
+font-size:30px;
+}
+
+button{
+padding:12px 24px;
+font-size:18px;
+margin:10px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+background:#ff1a75;
+color:white;
+font-weight:bold;
+}
+
+button:hover{
+background:#ff3385;
+}
+
+/* kết quả */
+
+#result{
+margin-top:20px;
+font-size:24px;
+font-weight:bold;
+}
+
+.marquee{
+white-space:nowrap;
+animation:marq 8s linear infinite;
+}
+
+@keyframes marq{
+from{transform:translateX(100%)}
+to{transform:translateX(-100%)}
+}
+
+/* chữ cuối */
+
+#final{
+margin-top:40px;
+font-size:40px;
+font-weight:bold;
+display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- nhạc nền -->
+<iframe width="0" height="0"
+src="https://www.youtube.com/embed/9JHqk6sS0G8?autoplay=1&loop=1&playlist=9JHqk6sS0G8">
+</iframe>
+
+<div id="text"></div>
+
+<div id="question">
+
+<p>nàng ơi</p>
+<p>nàng có muốn công khai chưaa?</p>
+
+<button onclick="yes()">dạ cóoo</button>
+<button onclick="no()">em chưa sẵn sàngg</button>
+
+<div id="result"></div>
+
+</div>
+
+<div id="final">yêu nàng 🌼</div>
+
+<script>
+
+const messages=[
+"8/3",
+"chúc nàng vui vẻ",
+"hạnh phúc",
+"tích cực",
+"Cảm ơn vì đã xuất hiện trong cuộc sống của chị",
+"yêu nàng"
+]
+
+let i=0
+
+function showText(){
+
+if(i<messages.length){
+
+document.getElementById("text").innerHTML=messages[i]
+
+i++
+
+setTimeout(showText,2000)
+
+}else{
+
+document.getElementById("text").innerHTML=""
+
+startHearts()
+
+document.getElementById("question").style.display="block"
+
+}
+
+}
+
+/* trái tim pixel */
+
+function createHeart(){
+
+const heart=document.createElement("div")
+
+heart.className="pixel-heart"
+
+heart.innerHTML=
+`██ ██ <br>
+██████ <br>
+██████ <br>
+ ████  <br>
+  ██   <br>
+Love N`
+
+heart.style.top=Math.random()*90+"vh"
+
+heart.style.animationDuration=(Math.random()*5+4)+"s"
+
+document.body.appendChild(heart)
+
+setTimeout(()=>{
+heart.remove()
+},9000)
+
+}
+
+function startHearts(){
+setInterval(createHeart,500)
+}
+
+function yes(){
+
+document.getElementById("result").innerHTML=
+'<div class="marquee">thế mình công khai cho cả thế giới biết nhé</div>'
+
+setTimeout(()=>{
+document.getElementById("final").style.display="block"
+},4000)
+
+}
+
+function no(){
+
+document.getElementById("result").innerHTML=
+"vậy chị mong, hai ta có thể chờ đến lúc ấy nhéee"
+
+setTimeout(()=>{
+document.getElementById("final").style.display="block"
+},4000)
+
+}
+
+showText()
+
+</script>
+
+</body>
+</html>
